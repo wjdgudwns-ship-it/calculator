@@ -39,10 +39,15 @@ class Calculator(QWidget):
         self.msg_button.clicked.connect(self.appendMessage)
 
     def showMessageBox(self):
+        # Clear 버튼 생성
+        self.clear_button = QPushButton('Clear', self)
+        self.clear_button.clicked.connect(self.clearText)
+
         # 수직 레이아웃 생성 및 위젯 추가
         vbox = QVBoxLayout()
         vbox.addWidget(self.text_edit) # 텍스트 에디터를 레이아웃에 추가
-        vbox.addWidget(self.msg_button) # 버튼을 레이アウト에 추가
+        vbox.addWidget(self.msg_button) # 메시지 버튼을 레이아웃에 추가
+        vbox.addWidget(self.clear_button) # Clear 버튼을 레이아웃에 추가
 
         self.setLayout(vbox)
 
@@ -53,6 +58,12 @@ class Calculator(QWidget):
         """
         QMessageBox.information(self, '메시지', 'Button Clicked')
         self.text_edit.append('Button Clicked')
+
+    def clearText(self):
+        """
+        Clear 버튼 클릭 시 텍스트 에디터의 내용을 지우는 슬롯 메서드입니다.
+        """
+        self.text_edit.clear()
 
 
 if __name__ == '__main__':
