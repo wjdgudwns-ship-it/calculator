@@ -27,9 +27,13 @@ class Calculator(QWidget):
         # 화면의 (300, 300) 위치에 400x500 크기의 창이 생성됩니다.
         self.setGeometry(300, 300, 400, 500)
 
+        # 수직 레이아웃 생성
+        vbox = QVBoxLayout()
+
         # 텍스트 에디터 생성
         self.text_edit = QTextEdit()
         self.text_edit.setReadOnly(True) # 편집 불가하도록 설정
+        vbox.addWidget(self.text_edit) # 텍스트 에디터를 레이아웃에 추가
 
         # 메시지 버튼 생성
         btn = QPushButton('메시지', self)
@@ -37,6 +41,7 @@ class Calculator(QWidget):
         btn.clicked.connect(self.showMessageBox)
         self.msg_button = QPushButton('메시지', self)
         self.msg_button.clicked.connect(self.appendMessage)
+        vbox.addWidget(self.msg_button) # 메시지 버튼을 레이아웃에 추가
 
     def showMessageBox(self):
         # Clear 버튼 생성
